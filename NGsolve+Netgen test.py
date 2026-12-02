@@ -16,5 +16,3 @@ mesh.Curve(3)
 #added these two lines, they print the number of elements and number of verticies
 print (mesh.ne)
 print (mesh.nv)
-
-
