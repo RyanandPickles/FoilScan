@@ -39,3 +39,21 @@ def disconnect(deviceID):
         #stops by doing .c_int(0)
         dwf.FDwfAnalogOutConfigure(deviceID, ctypes.c_int(channel), ctypes.c_int(0))
     dwf.FDwfDeviceClose(deviceID)
+# gen wave
+def wave(deviceID, channel, freq, amplitude):
+    channel = ctypes.c_int(channel)
+    #node, "address" for the wave
+    node = ctypes.c_int(0)
+    #turns node on 
+    dwf.FDwfAnalogOutNodeEnableSet(deviceID, channel, node, ctypes.c_int(1))
+    #sine wave
+    dwf.FDwfAnalogOutNodeFunctionSet(deviceID,channel, node, ctypes.c_ubyte(1)) 
+    dwf.FDwfAnalogOutNodeFrequencySet(deviceID, channel,node, ctypes.c_double(freq))
+    dwf.FDwfAnalogOutNodeAmplitudeSet(deviceID, channel, node, ctypes.c_double(amplitude))
+    #offset
+    dwf.FDwfAnalogOutNodeOffsetSet(deviceID,channel, node, ctypes.c_double(0))
+    dwf.FDwfAnalogOutConfigure(deviceID, channel,ctypes.c_int(1))
+
+def record_wave(deviceID, channel, rate,buffer, settle):
+    dwf.FDwfAnalogInFrequencySet(deviceID, ctypes.c_int(channel),ctypes.c_double(rate))
+    dwf.FDwfAnalogInBufferSizeSet(deviceID, ctypes.c_int(channel), ctypes.c_int(buffer))
